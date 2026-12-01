@@ -1,4 +1,4 @@
-import { SITE_ORIGIN, PAGE_KEYWORDS } from "../constants/seo";
+import { SITE_ORIGIN } from "../constants/seo";
 import { localizePath } from "./language";
 
 /**
@@ -75,8 +75,12 @@ export const buildMedicalProcedureSchema = (service, lang = "uz", breadcrumbs = 
     "offers": {
       "@type": "Offer",
       "url": serviceUrl,
-      "priceCurrency": "UZS",
       "availability": "https://schema.org/InStock",
+      "itemOffered": {
+        "@type": "Service",
+        "name": service.title[lang] || service.title.uz,
+        "description": service.shortDesc[lang] || service.shortDesc.uz,
+      },
       "seller": {
         "@id": `${SITE_ORIGIN}/#dentist`,
       },
@@ -254,7 +258,7 @@ export const buildAboutPageSchema = (lang = "uz", breadcrumbs = []) => {
         "dateCreated": "2022-12-24",
       },
     ],
-    "worksFor": {
+      "worksFor": {
       "@type": ["Dentist", "MedicalClinic"],
       "@id": `${SITE_ORIGIN}/#dentist`,
       "name": "Sevdo Denta",
@@ -263,6 +267,7 @@ export const buildAboutPageSchema = (lang = "uz", breadcrumbs = []) => {
         "streetAddress": "A.Fitrat 251B",
         "addressLocality": "Andijon",
         "addressRegion": "Andijon viloyati",
+        "postalCode": "170100",
         "addressCountry": "UZ",
       },
     },
@@ -320,6 +325,7 @@ export const buildContactPageSchema = (lang = "uz", breadcrumbs = []) => {
       "streetAddress": "A.Fitrat 251B",
       "addressLocality": "Andijon",
       "addressRegion": "Andijon viloyati",
+      "postalCode": "170100",
       "addressCountry": "UZ",
     },
     "geo": {
@@ -493,6 +499,14 @@ export const buildHomepageSchema = (lang = "uz", faqItems = [], services = []) =
     "publisher": {
       "@id": `${SITE_ORIGIN}/#dentist`,
     },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": `${urlFor("/services", lang)}?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 
   const clinicObj = {
@@ -528,6 +542,7 @@ export const buildHomepageSchema = (lang = "uz", faqItems = [], services = []) =
       "streetAddress": "A.Fitrat 251B",
       "addressLocality": addressLocality,
       "addressRegion": addressRegion,
+      "postalCode": "170100",
       "addressCountry": "UZ",
     },
     "geo": {
@@ -732,14 +747,6 @@ export const buildHomepageSchema = (lang = "uz", faqItems = [], services = []) =
       "Gentle dental care for dental phobia",
       "Pregnancy safe dentistry",
     ],
-    "keywords": PAGE_KEYWORDS[lang],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "194",
-      "bestRating": "5",
-      "worstRating": "1",
-    },
     "isAcceptingNewPatients": true,
     "amenityFeature": [
       {
@@ -773,11 +780,13 @@ export const buildHomepageSchema = (lang = "uz", faqItems = [], services = []) =
       "itemListElement": services.map((svc, idx) => ({
         "@type": "Offer",
         "position": idx + 1,
-        "name": svc.title[lang] || svc.title.uz,
-        "description": svc.shortDesc[lang] || svc.shortDesc.uz,
         "url": urlFor(`/services/${svc.id}`, lang),
-        "priceCurrency": "UZS",
         "availability": "https://schema.org/InStock",
+        "itemOffered": {
+          "@type": "Service",
+          "name": svc.title[lang] || svc.title.uz,
+          "description": svc.shortDesc[lang] || svc.shortDesc.uz,
+        },
         "seller": {
           "@id": `${SITE_ORIGIN}/#dentist`,
         },
@@ -937,14 +946,60 @@ export const buildHomepageSchema = (lang = "uz", faqItems = [], services = []) =
     "@id": `${pageUrl}#webpage`,
     "url": pageUrl,
     "name": websiteName,
-    "keywords": PAGE_KEYWORDS[lang],
     "about": {
+      "@id": `${SITE_ORIGIN}/#dentist`,
+    },
+    "mainEntity": {
       "@id": `${SITE_ORIGIN}/#dentist`,
     },
     "specialty": "https://schema.org/Dentistry",
   };
 
-  const graph = [websiteObj, clinicObj, doctorObj, webpageObj];
+  const navItems = {
+    uz: [
+      { name: "Stomatologik Xizmatlar", description: "Barcha davolash yo'nalishlari", path: "/services" },
+      { name: "Og'riqsiz Tish Davolash", description: "3M Filtek va Estelite plombalar", path: "/services/tish-davolash" },
+      { name: "Tsirkoniy Karonkalar", description: "CAD/CAM karonka va ko'priklar", path: "/services/ortopediya" },
+      { name: "E-max Keramik Vinirlar", description: "Gollivud tabassumi va estetika", path: "/services/estetik-stomatologiya" },
+      { name: "Dr. Nozima Haqida", description: "7 yillik tajriba va sertifikatlar", path: "/about" },
+      { name: "Qabulga Yozilish", description: "Onlayn navbatsiz vaqt tanlash", path: "/booking" },
+    ],
+    ru: [
+      { name: "Стоматологические Услуги", description: "Все направления лечения", path: "/services" },
+      { name: "Лечение Кариеса и Каналов", description: "Безболезненные пломбы 3M и Estelite", path: "/services/tish-davolash" },
+      { name: "Циркониевые Коронки", description: "Коронки CAD/CAM и протезирование", path: "/services/ortopediya" },
+      { name: "Виниры E-max", description: "Голливудская улыбка и эстетика", path: "/services/estetik-stomatologiya" },
+      { name: "О Враче Нозиме", description: "7 лет опыта и сертификаты", path: "/about" },
+      { name: "Онлайн-Запись", description: "Выбрать свободное время приёма", path: "/booking" },
+    ],
+    en: [
+      { name: "Dental Services", description: "Complete restorative catalog", path: "/services" },
+      { name: "Painless Tooth Therapy", description: "3M Filtek & Estelite fillings", path: "/services/tish-davolash" },
+      { name: "Zirconia Crowns", description: "CAD/CAM crowns & prosthodontics", path: "/services/ortopediya" },
+      { name: "E-max Veneers", description: "Porcelain veneers & smile design", path: "/services/estetik-stomatologiya" },
+      { name: "About Dr. Nozima", description: "7+ years experience & credentials", path: "/about" },
+      { name: "Book Appointment", description: "Reserve your time slot online", path: "/booking" },
+    ],
+  }[lang] || [];
+
+  const navElements = navItems.map((item) => ({
+    "@type": "SiteNavigationElement",
+    "name": item.name,
+    "description": item.description,
+    "url": urlFor(item.path, lang),
+  }));
+
+  const homeBreadcrumb = buildBreadcrumbSchema(
+    [
+      {
+        name: lang === "ru" ? "Главная" : lang === "en" ? "Home" : "Bosh sahifa",
+        path: "/",
+      },
+    ],
+    lang
+  );
+
+  const graph = [websiteObj, clinicObj, doctorObj, webpageObj, homeBreadcrumb, ...navElements];
   if (faqObj) graph.push(faqObj);
 
   return {

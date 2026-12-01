@@ -7,7 +7,7 @@ import {
   localizePath,
   stripLangPrefix,
 } from "../utils/language";
-import { getPageSeo, PAGE_KEYWORDS, SITE_ORIGIN } from "../constants/seo";
+import { getPageSeo, getPageKeywords, SITE_ORIGIN } from "../constants/seo";
 import { PrerenderContext, SEO_MARKER_TYPE } from "../context/SeoCollector";
 
 /** Absolute URL for a canonical (Uzbek) path in a given language. */
@@ -42,7 +42,7 @@ const Seo = ({
   const copy = page ? getPageSeo(page, lang) : null;
   const resolvedTitle = title || copy?.title;
   const resolvedDescription = description || copy?.description;
-  const resolvedKeywords = keywords || PAGE_KEYWORDS[lang];
+  const resolvedKeywords = keywords || getPageKeywords(page, lang);
   const resolvedCanonical = canonical || (effectivePath ? urlFor(effectivePath, lang) : undefined);
 
   const alternates = effectivePath
@@ -57,9 +57,13 @@ const Seo = ({
   useEffect(() => {
     document.documentElement.lang = lang;
 
-    // 1. Title
+    // 1. Title & Dublin Core Title
     if (resolvedTitle) {
       document.title = resolvedTitle;
+      const titleMeta = document.querySelector('meta[name="title"]');
+      if (titleMeta) titleMeta.setAttribute("content", resolvedTitle);
+      const dcTitle = document.querySelector('meta[name="DC.title"]');
+      if (dcTitle) dcTitle.setAttribute("content", resolvedTitle);
     }
 
     // 2. Meta description
@@ -67,6 +71,10 @@ const Seo = ({
       const descMeta = document.querySelector('meta[name="description"]');
       if (descMeta) {
         descMeta.setAttribute("content", resolvedDescription);
+      }
+      const dcDesc = document.querySelector('meta[name="DC.description"]');
+      if (dcDesc) {
+        dcDesc.setAttribute("content", resolvedDescription);
       }
       const ogDesc = document.querySelector('meta[property="og:description"]');
       if (ogDesc) {

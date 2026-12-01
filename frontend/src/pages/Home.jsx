@@ -8,7 +8,7 @@ import {
   getYearsOfExperience,
   getExperienceBadge,
 } from "../constants/doctor";
-import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
+import { PAGE_SEO, getPageKeywords } from "../constants/seo";
 import Seo from "../components/Seo";
 import InlineBookingSection from "../components/InlineBookingSection";
 import ClinicLocationMap from "../components/ClinicLocationMap";
@@ -61,11 +61,11 @@ const HeroSection = () => {
 
   const T = {
     uz: {
-      kicker: "Andijon · Sevdo Denta Klinikasi",
-      doctorPrefix: "Stomatolog",
+      kicker: "Andijon · Sevdo Denta Klinikasi · A.Fitrat 251B",
+      doctorPrefix: "Ayol Stomatolog · Andijon",
       doctorName: "Dr. Nozima Baxtiyarovna",
       tagline:
-        "Stomatolog Nozima Baxtiyarovna — Andijonda «Sevdo Denta» klinikasida 100% og'riqsiz tish davolash, zamonaviy plombalash, tsirkoniy karonka va estetik restavratsiya. Bemorlar uchun xavfsiz va samimiy muhit.",
+        "Andijondagi «Sevdo Denta» klinikasida 7 yillik tajribaga ega ayol stomatolog-terapevt va ortoped. 100% og'riqsiz tish davolash, Germaniya/Yaponiya plombalari, tsirkoniy karonka, E-max vinirlar, implantatsiya va ZOOM 4 oqartirish.",
       ctaBook: "Qabulga Yozilish",
       stat1Num: `${getYearsOfExperience()}+ yil`,
       stat1Label: "Klinik Tajriba",
@@ -76,11 +76,11 @@ const HeroSection = () => {
       clinicBadge: "Sevdo Denta Klinikasi",
     },
     ru: {
-      kicker: "Андижан · Клиника Sevdo Denta",
-      doctorPrefix: "Стоматолог",
+      kicker: "Андижан · Клиника Sevdo Denta · Фитрата 251Б",
+      doctorPrefix: "Женский Стоматолог · Андижан",
       doctorName: "Д-р Нозима Бахтияровна",
       tagline:
-        "Врач-стоматолог Д-р Нозима Бахтияровна в Андижане — безболезненное лечение кариеса, эстетическая реставрация и циркониевые коронки в клинике «Sevdo Denta». Комфортный индивидуальный приём.",
+        "Ведущий врач-стоматолог женщина с 7-летним стажем в клинике «Sevdo Denta» (ул. А. Фитрата, 251Б). 100% безболезненное лечение кариеса, циркониевые коронки, виниры E-max, имплантация и отбеливание ZOOM 4.",
       ctaBook: "Записаться на Приём",
       stat1Num: `${getYearsOfExperience()}+ лет`,
       stat1Label: "Клинического Опыта",
@@ -91,11 +91,11 @@ const HeroSection = () => {
       clinicBadge: "Клиника Sevdo Denta",
     },
     en: {
-      kicker: "Andijan · Sevdo Denta Clinic",
-      doctorPrefix: "Dentist",
+      kicker: "Andijan · Sevdo Denta Clinic · 251B Fitrat St",
+      doctorPrefix: "Female Dentist · Andijan",
       doctorName: "Dr. Nozima Baxtiyarovna",
       tagline:
-        "Dentist Dr. Nozima Baxtiyarovna in Andijan — 100% painless tooth treatment, restorative fillings, zirconia crowns, and aesthetic dentistry at «Sevdo Denta» clinic.",
+        "Certified female restorative dentist & prosthodontist with 7+ years experience at «Sevdo Denta» Clinic. 100% painless tooth care, zirconia crowns, E-max veneers, titanium implants, and ZOOM 4 whitening.",
       ctaBook: "Book Appointment",
       stat1Num: `${getYearsOfExperience()}+ Yrs`,
       stat1Label: "Clinical Experience",
@@ -686,9 +686,11 @@ const Home = () => {
   return (
     <div className="space-y-4">
       <Seo
+        page="home"
+        path="/"
         title={seo.title}
         description={seo.description}
-        keywords={PAGE_KEYWORDS[lang]}
+        keywords={getPageKeywords("home", lang)}
         schemaJson={homepageSchema}
       />
       <HeroSection />

@@ -1,8 +1,10 @@
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link, useLocation } from "react-router-dom";
 import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
+import { stripLangPrefix } from "../utils/language";
 import Seo from "../components/Seo";
 import InlineBookingSection from "../components/InlineBookingSection";
-import { DOCTOR_INFO, OPENING_HOURS, getYearsOfExperience } from "../constants/doctor";
+import { DOCTOR_INFO, getYearsOfExperience } from "../constants/doctor";
+import { PAGE_SEO, getPageKeywords } from "../constants/seo";
 import { assets } from "../assets/assets";
 import { buildPageWithBreadcrumbs } from "../utils/structuredData";
 
@@ -68,11 +70,14 @@ const T = {
 
 const Booking = () => {
   const [params] = useSearchParams();
+  const { pathname } = useLocation();
   const preselectedService = params.get("service") || "";
   const { lang } = useLanguage();
   const to = useLocalizedPath();
   const t = T[lang] || T.uz;
+  const seo = PAGE_SEO.booking[lang] || PAGE_SEO.booking.uz;
   const years = getYearsOfExperience();
+  const isAliasQabul = stripLangPrefix(pathname) === "/qabul";
 
   const breadcrumbs = [
     {
@@ -87,7 +92,7 @@ const Booking = () => {
   const bookingSchema = buildPageWithBreadcrumbs(
     "ItemPage",
     "/booking",
-    t.seoTitle,
+    seo.title,
     lang,
     breadcrumbs
   );
@@ -95,9 +100,13 @@ const Booking = () => {
   return (
     <div className="py-4 sm:py-8 space-y-8 sm:space-y-10">
       <Seo
-        title={t.seoTitle}
-        description={t.seoDesc}
+        page="booking"
+        path="/booking"
+        title={seo.title}
+        description={seo.description}
+        keywords={getPageKeywords("booking", lang)}
         schemaJson={bookingSchema}
+        noindex={isAliasQabul}
       />
 
       {/* Semantic Breadcrumbs */}

@@ -8,6 +8,7 @@
  */
 export const DOCTOR_INFO = {
   name: "Dr. Nozima Baxtiyarovna",
+  clinicName: "Sevdo Denta",
   fullName: "Nozima Baxtiyarovna",
   legalName: "Kozimova Nozimabonu Baxtiyarovna",
   aliases: [

@@ -41,3 +41,7 @@ jobs:
           folder: frontend/dist
           branch: gh-pages
           clean: true
+
+      - name: Notify Yandex & Bing via IndexNow
+        continue-on-error: true
+        run: sleep 25 && node frontend/scripts/ping-indexnow.mjs

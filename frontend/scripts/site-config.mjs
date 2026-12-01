@@ -8,6 +8,9 @@
 
 export const SITE_ORIGIN = "https://drnozima.uz";
 
+/* Updated deliberately when page SEO or copy changes materially. */
+export const LASTMOD = "2026-12-01";
+
 export const LANGS = ["uz", "ru", "en"];
 export const DEFAULT_LANG = "uz";
 
@@ -63,6 +66,7 @@ export const ROUTES = [
   },
   {
     path: "/qabul",
+    sitemap: false,
     changefreq: "weekly",
     priority: "0.8",
   },

@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
 import { SERVICES_CATALOG } from "../constants/servicesCatalog";
 import { DOCTOR_INFO, getExperienceBadge } from "../constants/doctor";
-import { PAGE_KEYWORDS, SITE_ORIGIN, getPageSeo } from "../constants/seo";
+import { SITE_ORIGIN, getPageSeo, getPageKeywords } from "../constants/seo";
 import Seo from "../components/Seo";
 import { buildMedicalProcedureSchema } from "../utils/structuredData";
 import {
@@ -122,9 +122,11 @@ const ServiceDetail = () => {
   return (
     <div className="py-6 sm:py-10 space-y-12">
       <Seo
+        page={service.id}
+        path={`/services/${service.id}`}
         title={serviceSeo?.title || `${service.title[lang]} — ${seoSuffix}`}
         description={serviceSeo?.description || service.shortDesc[lang]}
-        keywords={PAGE_KEYWORDS[lang]}
+        keywords={getPageKeywords(service.id, lang)}
         ogImage={serviceImageUrl}
         schemaJson={procedureSchema}
       />

@@ -178,13 +178,17 @@ for (const route of routes) {
 
   let page = template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
   page = setTitle(page, seo.title);
+  page = setMetaName(page, "title", seo.title);
+  page = setMetaName(page, "DC.title", seo.title);
   page = setMetaName(page, "description", seo.description);
+  page = setMetaName(page, "DC.description", seo.description);
   page = setMetaName(page, "keywords", seo.keywords);
   page = setCanonical(page, canonical);
   page = setMetaProperty(page, "og:title", seo.title);
   page = setMetaProperty(page, "og:description", seo.description);
   page = setMetaProperty(page, "og:url", canonical);
   page = setMetaProperty(page, "og:image", seo.ogImage);
+  page = setMetaProperty(page, "og:image:alt", seo.title);
   page = setMetaName(page, "twitter:title", seo.title);
   page = setMetaName(page, "twitter:description", seo.description);
   page = setMetaName(page, "twitter:image", seo.ogImage);

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
 import { DOCTOR_INFO, getServicesTag } from "../constants/doctor";
-import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
+import { PAGE_SEO, getPageKeywords } from "../constants/seo";
 import { SERVICES_CATALOG } from "../constants/servicesCatalog";
 import Seo from "../components/Seo";
 import { buildServicesCatalogSchema } from "../utils/structuredData";
@@ -36,9 +36,11 @@ const Services = () => {
   return (
     <div className="py-6 sm:py-10 space-y-10">
       <Seo
+        page="services"
+        path="/services"
         title={seo.title}
         description={seo.description}
-        keywords={PAGE_KEYWORDS[lang]}
+        keywords={getPageKeywords("services", lang)}
         schemaJson={catalogSchema}
       />
       

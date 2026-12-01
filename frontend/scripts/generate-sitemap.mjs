@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_ORIGIN, LANGS, ROUTES, localizePath } from "./site-config.mjs";
+import { SITE_ORIGIN, LASTMOD, LANGS, ROUTES, localizePath } from "./site-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "..", "dist");
@@ -25,7 +25,7 @@ if (!existsSync(manifestPath)) {
 }
 
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-const today = new Date().toISOString().slice(0, 10);
+const today = LASTMOD || new Date().toISOString().slice(0, 10);
 
 const xmlEscape = (str) =>
   String(str)
@@ -68,6 +68,7 @@ const urlBlocks = [];
    language cross-linked via xhtml:link hreflang so Google and Yandex can
    pair the uz, ru, and en pages as alternates of one another. */
 for (const route of ROUTES) {
+  if (route.sitemap === false) continue;
   const imageBlock = route.image
     ? (() => {
         const imageLoc = resolveImageUrl(route.image.src);

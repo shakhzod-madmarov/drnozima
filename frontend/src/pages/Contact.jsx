@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLanguage, useLocalizedPath } from "../context/LanguageContext";
 import { PRIMARY_CLINIC } from "../constants/clinics";
-import { PAGE_SEO, PAGE_KEYWORDS } from "../constants/seo";
+import { PAGE_SEO, getPageKeywords } from "../constants/seo";
 import Seo from "../components/Seo";
 import { buildContactPageSchema } from "../utils/structuredData";
 import ClinicLocationMap from "../components/ClinicLocationMap";
@@ -34,9 +34,11 @@ const Contact = () => {
   return (
     <div className="py-4 sm:py-8 space-y-8 sm:space-y-10">
       <Seo
+        page="contact"
+        path="/contact"
         title={seo.title}
         description={seo.description}
-        keywords={PAGE_KEYWORDS[lang]}
+        keywords={getPageKeywords("contact", lang)}
         schemaJson={contactSchema}
       />
 
