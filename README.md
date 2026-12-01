@@ -11,7 +11,7 @@ Zamonaviy shaxsiy veb-sayt va onlayn qabul platformasi: **Dr. Nozima Baxtiyarovn
 - **Telegram:** [@Miss_Dentist_95](https://t.me/Miss_Dentist_95)
 - **Instagram:** [@sevdo_denta](https://www.instagram.com/sevdo_denta/)
 - **Klinika:** «Sevdo Denta» klinikasi, Andijon shahri, Eski Shahar (Old City), 1-qavat
-- **Xaritalar:** [Yandex Xarita](https://yandex.uz/maps/-/CXBjjZ5d) (oid: 157971592658)
+- **Xaritalar:** [Dr. Nozima Yandex Xarita](https://yandex.uz/maps/org/48640986136/) (oid: `48640986136`)
 
 ## FuTib Stomatolog Integratsiyasi:
 - **Sayt kodi (Site ID):** `5hefmd8pem`
