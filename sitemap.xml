@@ -216,39 +216,6 @@
   </url>
 
   <url>
-    <loc>https://drnozima.uz/qabul/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="uz" href="https://drnozima.uz/qabul/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://drnozima.uz/ru/qabul/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://drnozima.uz/en/qabul/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drnozima.uz/qabul/" />
-  </url>
-
-  <url>
-    <loc>https://drnozima.uz/ru/qabul/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="uz" href="https://drnozima.uz/qabul/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://drnozima.uz/ru/qabul/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://drnozima.uz/en/qabul/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drnozima.uz/qabul/" />
-  </url>
-
-  <url>
-    <loc>https://drnozima.uz/en/qabul/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="uz" href="https://drnozima.uz/qabul/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://drnozima.uz/ru/qabul/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://drnozima.uz/en/qabul/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://drnozima.uz/qabul/" />
-  </url>
-
-  <url>
     <loc>https://drnozima.uz/services/tish-davolash/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
