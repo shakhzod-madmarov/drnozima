@@ -13,16 +13,16 @@ Zamonaviy shaxsiy veb-sayt va onlayn qabul platformasi: **Dr. Nozima Baxtiyarovn
 - **Klinika:** «Sevdo Denta» klinikasi, Andijon shahri, Eski Shahar (Old City), 1-qavat
 - **Xaritalar:** [Yandex Xarita](https://yandex.uz/maps/-/CXBjjZ5d) (oid: 157971592658)
 
-## MedInson Stomatolog Integratsiyasi:
-- **Sayt kodi (Site ID):** `5nedbuut4h`
-- **Litsenziya:** MedInson-Dentist-20261015-103134-F02588
+## FuTib Stomatolog Integratsiyasi:
+- **Sayt kodi (Site ID):** `5hefmd8pem`
+- **Litsenziya:** FuTib-Dentist-20261201-125514-1513A8
 - **Relay Server:** `https://dentist-medinson-license.uz`
 - **Shifokor login:** `+998916199500` yoki `dr@nozima.com`
 - **Xususiyatlari:**
   - Avtomatlashtirilgan real vaqt availability taqvimi
   - RSA-OAEP-256 + AES-256-GCM E2E bemor ma'lumotlari shifrlash
   - 1-bosishda Telegram eslatma havolasi (`https://t.me/...`)
-  - Universal MedInson SDK ulangan
+  - Universal FuTib SDK ulangan
 
 ## Ishga tushirish va Build:
 ```bash

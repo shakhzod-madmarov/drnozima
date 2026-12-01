@@ -1,12 +1,12 @@
 /**
  * medinsonBooking.js
  * ==================
- * Drop-in API client for the MedInson Stomatolog Relay Server (`https://dentist-medinson-license.uz`).
+ * Drop-in API client for the FuTib Stomatolog Relay Server (`https://dentist-medinson-license.uz`).
  *
  * Configured for:
  *  - Clinic: Sevdo Denta
  *  - Doctor: Nozima Baxtiyarovna
- *  - Site ID: 5nedbuut4h
+ *  - Site ID: 5hefmd8pem
  *
  * Handles:
  *  - Fetching live availability + dentist profile (Endpoint A: GET /api/public/booking/availability)
@@ -19,14 +19,16 @@
  */
 
 const DEFAULT_API_URL =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_MEDINSON_API_URL) ||
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_FUTIB_API_URL || import.meta.env?.VITE_MEDINSON_API_URL)) ||
   "https://dentist-medinson-license.uz";
 
 const DEFAULT_SITE_ID =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_MEDINSON_SITE_ID) ||
-  "5nedbuut4h";
+  (typeof import.meta !== "undefined" &&
+    (import.meta.env?.VITE_FUTIB_SITE_ID || import.meta.env?.VITE_MEDINSON_SITE_ID)) ||
+  "5hefmd8pem";
 
-const LOCAL_BOOKED_STORAGE_KEY = "medinson_booked_slots_5nedbuut4h_v1";
+const LOCAL_BOOKED_STORAGE_KEY = "futib_booked_slots_5hefmd8pem_v1";
 
 /* ── Internal helpers ─────────────────────────────────────────────────────── */
 

@@ -23,8 +23,8 @@ const T = {
     onlineHours: "Onlayn qabul: Dushanba – Shanba, 08:00 – 18:00",
     lunch: "Tushlik: 12:00 – 13:00",
     sunday: "Yakshanba: oldindan yozilish bo'yicha",
-    note: "Barcha ma'lumotlar to'g'ridan-to'g'ri shifokorning MedInson qabul taqvimiga yetkaziladi.",
-    badge: "Dr. Nozima Baxtiyarovna · MedInson Qabul",
+    note: "Barcha ma'lumotlar to'g'ridan-to'g'ri shifokorning FuTib qabul taqvimiga yetkaziladi.",
+    badge: "Dr. Nozima Baxtiyarovna · FuTib Qabul",
   },
   ru: {
     seoTitle: "Онлайн-Запись | Врач-Стоматолог Женщина Д-р Нозима — Sevdo Denta Андижан",
@@ -42,8 +42,8 @@ const T = {
     onlineHours: "Онлайн приём: Понедельник – Суббота, 08:00 – 18:00",
     lunch: "Обед: 12:00 – 13:00",
     sunday: "Воскресенье: по предварительной записи",
-    note: "Все данные передаются напрямую в календарь приёма MedInson.",
-    badge: "Д-р Нозима Бахтияровна · Приём MedInson",
+    note: "Все данные передаются напрямую в календарь приёма FuTib.",
+    badge: "Д-р Нозима Бахтияровна · Приём FuTib",
   },
   en: {
     seoTitle: "Book Appointment | Female Dentist Dr. Nozima — Sevdo Denta Andijan",
@@ -61,8 +61,8 @@ const T = {
     onlineHours: "Online hours: Monday – Saturday, 08:00 – 18:00",
     lunch: "Lunch break: 12:00 – 13:00",
     sunday: "Sunday: by prior appointment",
-    note: "All requests are delivered straight to the doctor's MedInson calendar.",
-    badge: "Dr. Nozima Baxtiyarovna · MedInson Booking",
+    note: "All requests are delivered straight to the doctor's FuTib calendar.",
+    badge: "Dr. Nozima Baxtiyarovna · FuTib Booking",
   },
 };
 
