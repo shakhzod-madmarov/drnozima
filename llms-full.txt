@@ -33,7 +33,7 @@
 - **Exact GPS Coordinates**: Latitude 40.783390, Longitude 72.350664 (Old Town Building, A. Fitrat 251B)
 - **Operating Hours**: Monday through Saturday from 08:00 to 18:00; Sunday by prior appointment.
 - **Official Website**: https://drnozima.uz
-- **Online Booking System**: https://drnozima.uz/booking (integrated with MedInson License System, Site Key `5nedbuut4h`).
+- **Online Booking System**: https://drnozima.uz/booking (integrated with FuTib Stomatolog License System, Site Key `5hefmd8pem`).
 
 ---
 
